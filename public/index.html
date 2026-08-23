@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Signal Lost — A forensics and steganography CTF challenge. Recover the hidden transmission from Probe HELIOS-7.">
+
+    <title>Signal Lost | CYS CTF</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">CYS <span>//</span> CTF</div>
+        <div class="status">
+            <span class="status-dot"></span>
+            SYSTEM ONLINE
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- Challenge Header -->
+        <section class="challenge-header">
+
+            <div class="challenge-meta">
+                <span class="badge badge--category">Steganography</span>
+                <span class="badge badge--difficulty">Medium</span>
+                <span class="badge badge--points">300 pts</span>
+            </div>
+
+            <h1>SIGNAL<br><span class="accent">LOST</span></h1>
+
+            <div class="challenge-description">
+                <p>
+                    Our deep-space monitoring station received one final burst from
+                    Probe HELIOS-7 before it went dark. The transmission was
+                    reconstructed into this image, but our analysts believe the
+                    probe's autonomous systems may have embedded critical data
+                    in the signal before loss of contact.
+                </p>
+                <p>
+                    Can you recover what HELIOS-7 was trying to tell us?
+                </p>
+            </div>
+
+        </section>
+
+        <!-- Info Grid -->
+        <section class="info-grid" aria-label="Challenge details">
+            <div class="info-cell">
+                <span class="info-label">Category</span>
+                <span class="info-value">Steganography</span>
+            </div>
+            <div class="info-cell">
+                <span class="info-label">Difficulty</span>
+                <span class="info-value">Medium</span>
+            </div>
+            <div class="info-cell">
+                <span class="info-label">Flag Format</span>
+                <span class="info-value" style="font-family: var(--font-mono);">CYS{...}</span>
+            </div>
+        </section>
+
+        <!-- Challenge Asset -->
+        <section class="challenge-asset" aria-label="Challenge file">
+            <div class="asset-panel">
+                <div class="asset-header">
+                    <span class="asset-title">signal_lost.png</span>
+                    <div class="asset-actions">
+                        <a class="btn-icon" href="signal_lost.png" download title="Download challenge image">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            Download
+                        </a>
+                    </div>
+                </div>
+                <div class="asset-image-container" id="imageContainer" role="button" tabindex="0" aria-label="Click to view full size image">
+                    <img src="signal_lost.png" alt="Signal Lost — Challenge Image" id="challengeImage" loading="eager">
+                </div>
+            </div>
+        </section>
+
+        <!-- Flag Submission -->
+        <section class="flag-section" aria-label="Flag submission" id="flagSection">
+            <div class="flag-panel" id="flagPanel">
+                <h2 class="flag-panel-title">Submit Flag</h2>
+                <p class="flag-panel-subtitle">Enter the flag you discovered to verify your solution.</p>
+
+                <div class="flag-form" id="flagForm">
+                    <div class="flag-input-wrapper">
+                        <input
+                            type="text"
+                            id="flagInput"
+                            placeholder="CYS{...}"
+                            autocomplete="off"
+                            spellcheck="false"
+                            aria-label="Flag input"
+                        >
+                    </div>
+                    <button type="button" class="btn-submit" id="submitBtn">SUBMIT</button>
+                </div>
+
+                <div class="result-container">
+                    <div class="result-message" id="resultMessage" role="alert" aria-live="polite">
+                        <span class="result-icon" id="resultIcon"></span>
+                        <span id="resultText"></span>
+                    </div>
+                </div>
+
+                <!-- Solved State (replaces the form) -->
+                <div class="solved-overlay" id="solvedOverlay">
+                    <div class="solved-icon">✓</div>
+                    <div class="solved-title">CHALLENGE SOLVED</div>
+                    <div class="solved-subtitle">Congratulations — you recovered the signal.</div>
+                    <div class="solved-flag" id="solvedFlag"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Lightbox -->
+    <div class="lightbox-overlay" id="lightbox" role="dialog" aria-label="Full size image viewer">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Close image viewer">&times;</button>
+        <img src="signal_lost.png" alt="Signal Lost — Full Size" id="lightboxImage">
+    </div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+    <footer>
+        <p>CYS // CAPTURE THE FLAG</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
